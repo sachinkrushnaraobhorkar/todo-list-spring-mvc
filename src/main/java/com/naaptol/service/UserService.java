@@ -34,5 +34,12 @@ public class UserService {
 		System.out.println("User Name In the Service Layer : "+ userEntity.getName());
 		return all;
 	}
+
+	public String fetchDataIntoDb(UserBean user) {
+		
+		String byEmailid = userRepo.findByEmail(user.getEmail());
+		// TODO Auto-generated method stub
+		return byEmailid;
+	}
 	
 }

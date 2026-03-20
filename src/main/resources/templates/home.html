@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo Tasks - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Menu Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-check-circle"></i>
+                <span>TodoTasks</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#" class="active">Home</a>
+                <a href="#">Tasks</a>
+                <a href="#">Completed</a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="btn-create">
+                    <i class="fas fa-plus"></i>
+                    Create Task
+                </button>
+                <div class="profile">
+                    <i class="fas fa-user-circle"></i>
+                    <span th:text="${userName}"> </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Header with stats -->
+            <div class="content-header">
+                <h1>My Tasks</h1>
+                <div class="task-stats">
+                    <div class="stat-box">
+                        <span class="stat-number">8</span>
+                        <span class="stat-label">Total Tasks</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">Completed</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">5</span>
+                        <span class="stat-label">Pending</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="task-filters">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search tasks...">
+                </div>
+                <select class="filter-select">
+                    <option>All Tasks</option>
+                    <option>Today</option>
+                    <option>This Week</option>
+                    <option>High Priority</option>
+                </select>
+            </div>
+
+            <!-- Tasks Table (Tabular Form) -->
+            <div class="tasks-table-container">
+                <table class="tasks-table">
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Task Name</th>
+                            <th>Due Date</th>
+                            <th>Priority</th>
+                            <th>Category</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="status-badge pending">⏳ Pending</span></td>
+                            <td>Complete project documentation</td>
+                            <td>2024-03-25</td>
+                            <td><span class="priority high">High</span></td>
+                            <td>Work</td>
+                            <td class="actions">
+                                <i class="fas fa-edit" title="Edit"></i>
+                                <i class="fas fa-check-circle" title="Complete"></i>
+                                <i class="fas fa-trash" title="Delete"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge pending">⏳ Pending</span></td>
+                            <td>Review pull requests</td>
+                            <td>2024-03-24</td>
+                            <td><span class="priority medium">Medium</span></td>
+                            <td>Work</td>
+                            <td class="actions">
+                                <i class="fas fa-edit"></i>
+                                <i class="fas fa-check-circle"></i>
+                                <i class="fas fa-trash"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge completed">✅ Completed</span></td>
+                            <td>Team meeting preparation</td>
+                            <td>2024-03-23</td>
+                            <td><span class="priority low">Low</span></td>
+                            <td>Meeting</td>
+                            <td class="actions">
+                                <i class="fas fa-edit"></i>
+                                <i class="fas fa-check-circle"></i>
+                                <i class="fas fa-trash"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge pending">⏳ Pending</span></td>
+                            <td>Update website content</td>
+                            <td>2024-03-26</td>
+                            <td><span class="priority high">High</span></td>
+                            <td>Personal</td>
+                            <td class="actions">
+                                <i class="fas fa-edit"></i>
+                                <i class="fas fa-check-circle"></i>
+                                <i class="fas fa-trash"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge pending">⏳ Pending</span></td>
+                            <td>Buy groceries</td>
+                            <td>2024-03-24</td>
+                            <td><span class="priority medium">Medium</span></td>
+                            <td>Personal</td>
+                            <td class="actions">
+                                <i class="fas fa-edit"></i>
+                                <i class="fas fa-check-circle"></i>
+                                <i class="fas fa-trash"></i>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>TodoTasks</h3>
+                <p>Organize your life, one task at a time.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Connect With Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+                <div class="newsletter">
+                    <input type="email" placeholder="Your email">
+                    <button>Subscribe</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 TodoTasks. All rights reserved. | Made with <i class="fas fa-heart"></i> for productivity</p>
+        </div>
+    </footer>
+</body>
+</html>

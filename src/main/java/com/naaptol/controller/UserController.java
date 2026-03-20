@@ -31,12 +31,22 @@ public class UserController {
 		
 		System.out.println(user.toString());
 		
-		List<UserEntity> saveDataIntoDb = userService.saveDataIntoDb(user);
-		 
-		model.addAttribute("userName", user.getName());
-		model.addAttribute("ShowData", saveDataIntoDb);
 		
-		return "index";
+		
+		// Status : Failed or Success ! 
+		
+		return "login";
+	}
+	
+	@GetMapping("/openHome")
+	public String homePage(Model model, UserBean user) {
+		
+		String  fetchUserNmae = userService.fetchDataIntoDb(user);
+		 System.out.println(fetchUserNmae+" dose it working ");
+		model.addAttribute("userName", fetchUserNmae);
+		
+		
+		return "home";
 	}
 	
 	

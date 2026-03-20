@@ -94,7 +94,7 @@
 <body>
     <div class="login-container">
         <h2>Login</h2>
-        <form id="loginForm" onsubmit="handleLogin(event)">
+        <form id="loginForm" th:action="@{/openHome}">
             <div class="form-group">
                 <label for="email">Email</label>
                 <input type="email" id="email" name="email" placeholder="Enter your email" required>

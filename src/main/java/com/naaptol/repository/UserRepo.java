@@ -8,4 +8,6 @@ import com.naaptol.entity.UserEntity;
 @Repository
 public interface UserRepo extends JpaRepository<UserEntity, Integer> {
 
+	public String findByEmail(String string);
+	
 }
