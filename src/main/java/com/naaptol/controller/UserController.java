@@ -36,8 +36,22 @@ public class UserController {
 		model.addAttribute("userName", user.getName());
 		model.addAttribute("ShowData", saveDataIntoDb);
 		
-		return "index";
+		return "login";
 	}
+	
+	@GetMapping("/log_in")
+	public String login()
+	{
+		return "login";
+	}
+	
+	
+	@GetMapping("/home")
+	public String home()
+	{
+		return "home";
+	}
+	
 	
 	
 }

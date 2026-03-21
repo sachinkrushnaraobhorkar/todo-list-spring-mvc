@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* Menu Bar Styles */
+        .menu-bar {
+            background-color: #2c3e50;
+            padding: 15px 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Button Styles */
+        .menu-btn {
+            background-color: transparent;
+            color: white;
+            border: 2px solid #3498db;
+            padding: 10px 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-btn:hover {
+            background-color: #3498db;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .menu-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Profile Button Specific Style */
+        .profile-btn {
+            border-color: #2ecc71;
+        }
+
+        .profile-btn:hover {
+            background-color: #2ecc71;
+        }
+
+        /* Create Task Button Specific Style */
+        .task-btn {
+            border-color: #e74c3c;
+        }
+
+        .task-btn:hover {
+            background-color: #e74c3c;
+        }
+
+        /* Body Section */
+        .body-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            min-height: 400px;
+        }
+
+        /* Optional: Simple message when no content */
+        .empty-message {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 18px;
+            margin-top: 100px;
+            font-style: italic;
+        }
+        
+        /* Style for links */
+        .menu-container a {
+            text-decoration: none;
+        }
+        
+        .status-message {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu Section -->
+    <div class="menu-bar">
+        <div class="menu-container">
+            <!-- Profile button with link -->
+            <a th:href="@{/profile}">
+                <button class="menu-btn profile-btn">Profile</button>
+            </a>
+            
+            <!-- Create Task button with link - FIXED: Changed ] to } -->
+            <a th:href="@{/createNewTask}">
+                <button class="menu-btn task-btn">Create Task</button>
+            </a>
+        </div>
+    </div>
+
+    <!-- Body Section -->
+    <div class="body-section" id="bodyContent">
+        <div class="status-message">
+            <h2>Done My Data Stored</h2>
+            <!-- Display status only if not null -->
+            <h1 th:if="${status != null}" th:text="${status}"></h1>
+        </div>
+        <!-- No data - empty section -->
+        <div class="empty-message">Select an option from the menu above</div>
+    </div>
+</body>
+</html>

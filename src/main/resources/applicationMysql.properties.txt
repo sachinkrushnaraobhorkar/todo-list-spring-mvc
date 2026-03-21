@@ -1,0 +1,18 @@
+# MySQL Database Configuration
+spring.datasource.url=jdbc:mysql://localhost:3306/taskdb?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+spring.datasource.driverClassName=com.mysql.cj.jdbc.Driver
+spring.datasource.username=root
+spring.datasource.password=root
+
+# JPA Configuration for MySQL
+spring.jpa.database-platform=org.hibernate.dialect.MySQL8Dialect
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.show-sql=true
+
+# Connection Pool
+spring.datasource.hikari.maximumPoolSize=10
+spring.datasource.hikari.minimumIdle=5
+
+# Logging
+logging.level.org.hibernate.SQL=DEBUG
